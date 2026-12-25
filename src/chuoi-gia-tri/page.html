@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuỗi giá trị QNS (3D)</title>
+    <style>
+@@CSS@@
+    </style>
+</head>
+
+<body>
+    <div id="wrap">
+        <div id="scene"></div>
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="labels"></div>
+        <div class="ui title"><b>Chuỗi giá trị QNS</b></div>
+
+        <div class="ui toolbar">
+            <button id="btnWeather" title="Thời tiết" aria-label="Thời tiết"><svg>
+                    <use href="#i-cloud-sun" /></svg></button>
+            <button id="btnRotate" title="Tự xoay" aria-label="Tự xoay"><svg>
+                    <use href="#i-rot" /></svg></button>
+            <button id="btnReset" title="Góc nhìn ban đầu" aria-label="Góc nhìn ban đầu"><svg>
+                    <use href="#i-eye" /></svg></button>
+        </div>
+
+        <div id="gatTip" aria-hidden="true">Bấm để xem máy gặt mía</div>
+        <div id="gatLoad" role="status"><i></i><span></span></div>
+        <div class="so-lieu" id="soLieu"></div>
+
+        <div class="ui weather-panel collapsed" id="weatherPanel">
+            <div class="wp-header">
+                <div class="wp-title">
+                    <svg class="wp-ico"><use href="#i-cloud-sun" /></svg>
+                    <span>Thời tiết &amp; Vùng mía An Khê</span>
+                </div>
+                <button id="closeWeather" class="wp-close" title="Đóng panel">&times;</button>
+            </div>
+            <div class="wp-subtitle">Vụ 2026–27: 36.000 ha, khoảng 65 tấn/ha, giảm 5 tấn vì El Niño</div>
+
+            <div class="wp-grid">
+
+                <div class="wp-card el-nino">
+                    <div class="wp-tag sun">☀️ Pha El Niño · Nắng hạn</div>
+                    <div class="wp-stat-row">
+                        <span class="lbl">Năng suất (tấn/ha)</span>
+                        <span class="val down">▼ Khoảng 65, vụ trước 70</span>
+                    </div>
+                    <div class="wp-desc">Thiếu nước đẻ nhánh &amp; vươn lóng khiến mía còi, lóng ngắn, đốt khép sát. Mía tơ mới trồng có nguy cơ chết khô.</div>
+                    <div class="wp-stat-row">
+                        <span class="lbl">Chữ đường (CCS)</span>
+                        <span class="val up">▲ Đạt 10.5 - 11.5 CCS</span>
+                    </div>
+                    <div class="wp-desc">Khô hạn kìm hãm sinh dưỡng, kích hoạt tích lũy sucrose cao, mía chín sớm.</div>
+                    <div class="wp-impact">
+                        <b>Hệ quả:</b> Giảm sản lượng mía cây cấp lò ép; nông dân tăng chi phí tưới tiêu.
+                    </div>
+                </div>
+
+                <div class="wp-card la-nina">
+                    <div class="wp-tag rain">🌧️ Pha La Niña · Mưa lũ</div>
+                    <div class="wp-stat-row">
+                        <span class="lbl">Năng suất (tấn/ha)</span>
+                        <span class="val up">▲ Cao hơn năm hạn</span>
+                    </div>
+                    <div class="wp-desc">Mưa thuận giúp sinh khối bứt phá, thân mía to cao, vươn dài lóng vượt bậc.</div>
+                    <div class="wp-stat-row">
+                        <span class="lbl">Chữ đường (CCS)</span>
+                        <span class="val down">▼ Giảm &lt; 9.5 - 10 CCS</span>
+                    </div>
+                    <div class="wp-desc">Mưa cận thu hoạch làm loãng dịch bào. Bão gây ngã đổ khiến mắt mía nảy mầm, tiêu hao đường.</div>
+                    <div class="wp-impact">
+                        <b>Hệ quả:</b> Ruộng sình lầy cản trở máy gặt/xe tải; mía chậm nhập lò bị biến tính (inversion loss).
+                    </div>
+                </div>
+            </div>
+
+            <div class="wp-footer">
+                <div class="wp-sol-title">🛡️ Giải pháp thích ứng của QNS:</div>
+                <div class="wp-sol-text">
+                    • <b>Cơ cấu giống:</b> Đưa vào giống kháng hạn, chống đổ ngã (KK3, K88-92, ROC27, VN84-4137).<br>
+                    • <b>Thủy lợi &amp; Thu hoạch:</b> Đầu tư tưới béc di động, tưới nhỏ giọt ngầm; điều phối máy gặt cuốn chiếu để mía ép &lt; 24h bảo toàn tối đa chữ đường.
+                </div>
+            </div>
+        </div>
+
+        <div class="ui hint">Bấm ruộng mía xem máy gặt, bấm Mặt bằng xem sơ đồ · kéo xoay · chuột phải di chuyển · lăn phóng to</div>
+        <div id="loading">Đang dựng chuỗi giá trị…</div>
+        <div id="err"></div>
+    </div>
+
+    <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-cloud-sun" viewBox="0 0 24 24">
+            <path d="M12 3v2m6.36 1.64-1.41 1.41M21 12h-2M5.64 6.64 7.05 8.05M3 12h2" />
+            <path d="M17 14a4 4 0 0 0-4-4 4.5 4.5 0 0 0-4.3 3.2A4 4 0 1 0 8 21h9a4 4 0 0 0 0-8z" />
+        </symbol>
+        <symbol id="i-rot" viewBox="0 0 24 24">
+            <path d="M20 11a8 8 0 1 0-2.3 5.6" />
+            <path d="M20 4v7h-7" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" />
+            <circle cx="12" cy="12" r="2.6" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3 11l9-7 9 7" />
+            <path d="M5.5 9.6V20h13V9.6" />
+            <path d="M10 20v-5h4v5" />
+        </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24">
+            <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+            <path d="M12 3s6 6.5 6 10.5A6 6 0 1 1 6 13.5C6 9.5 12 3 12 3z" />
+        </symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24">
+            <path d="M12 2.6 21 7v10l-9 4.4L3 17V7z" />
+            <path d="M3 7l9 4.4L21 7M12 11.4V21" />
+        </symbol>
+        <symbol id="i-truck" viewBox="0 0 24 24">
+            <path d="M2 6h11v10H2zM13 9h4.6L21 12.4V16h-8" />
+            <circle cx="6.5" cy="18" r="1.8" />
+            <circle cx="17" cy="18" r="1.8" />
+        </symbol>
+    </svg>
+
+    <dialog id="gatWin" aria-labelledby="gatTitle">
+        <header><h2 id="gatTitle">Mía nguyên liệu và thu hoạch mía</h2><button id="gatClose" aria-label="Đóng cửa sổ">&times;</button></header>
+        <div id="gatBox"></div>
+    </dialog>
+
+    <script type="text/plain" id="gatPhim">@@PHIM@@</script>
+    <script type="text/plain" id="gatPage">@@GAT@@</script>
+    <script>        (function soLieu() {
+            const dai = (lop, dau, ghi, S, so) => '<section class="sl ' + lop + '"><div class="sl-h">' + dau + '<span>' + ghi + '</span></div><div class="sl-bar">' +
+                S.map(s => '<div class="sl-seg' + (s.v < 5 ? ' hep' : '') + (s.toi ? ' toi' : '') + '" style="flex:' + s.v + ' 0 0;background:' + s.c + '" title="' + s.n + ' ' + so(s) + '">' + so(s) + '</div>').join('') + '</div><div class="sl-row">' +
+                S.map(s => '<span><i style="background:' + s.c + '"></i>' + s.n + (s.t ? ' <b>' + s.t + '</b>' : '') + '</span>').join('') + '</div></section>';
+            const pt = s => String(s.v).replace('.', ',') + '%';
+            document.getElementById('soLieu').innerHTML =
+                '<section class="sl mia"><div class="sl-h">Mỗi tấn mía ở An Khê<span>tính từ báo cáo thường niên 2025</span></div><div class="sl-so">' +
+                [['108 kg', 'đường từ mía'], ['102 kWh', 'điện, gồm cả đốt trấu, mùn cưa'], ['1,12 triệu đ', 'giá mua vụ 2026–27']].map(a => '<div><b>' + a[0] + '</b><span>' + a[1] + '</span></div>').join('') + '</div></section>' +
+                dai('thu', 'Doanh thu 9 tháng 2026: 9.125 tỷ', 'báo cáo hợp nhất quý III', [
+                    { n: 'Sữa đậu nành', v: 47.9, c: '#347f78', t: '4.373' }, { n: 'Đường', v: 31.1, c: '#a87430', t: '2.836' },
+                    { n: 'Điện, nước khoáng, bia, bánh kẹo, nha', v: 18.4, c: '#88516b', t: '1.677' }, { n: 'Thành Phát', v: 2.6, c: '#646a70', t: '239' }], pt) +
+                dai('lai', 'Lợi nhuận trước thuế: 1.639 tỷ', 'phần còn lại là số trừ ra', [
+                    { n: 'Sữa đậu nành', v: 44.2, c: '#347f78', t: '725' }, { n: 'Đường', v: 20.1, c: '#a87430', t: '330' },
+                    { n: 'Còn lại, gồm lãi tiền gửi', v: 35.7, c: '#88516b', t: '584' }], pt);
+        })();
+
+        (function () {
+            const fail = (m) => { const e = document.getElementById('err'); if (e) { e.textContent = 'Không tải được Three.js (cần mạng). ' + m; e.style.display = 'block'; } const l = document.getElementById('loading'); if (l) l.style.display = 'none'; };
+            Promise.all([import('https://esm.sh/three@0.160.0'), import('https://esm.sh/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js')])
+                .then(([m, u]) => { try { build(m, u.mergeGeometries); } catch (e) { console.error(e); fail(e.message); } })
+                .catch(e => { console.error(e); fail(e.message); });
+
+            function build(THREE, mergeGeometries) {
+@@APP@@
+            }
+        })();
+    </script>
+</body>
+
+</html>

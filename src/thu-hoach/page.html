@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thu hoạch mía bằng máy (3D)</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Mô hình 3D máy thu hoạch mía đang gặt"></div>
+<section id="card" class="panel" aria-live="polite">
+  <h1 id="ttl"></h1><p id="dsc"></p><p id="num"></p>
+</section>
+<div id="bar">
+  <button id="bP" aria-label="Dừng"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="stop" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="play" d="M5 2.5v11l8.5-5.5z"/></svg></button>
+  <nav id="steps" aria-label="Các bước"></nav>
+  <button id="bX" aria-label="Nhìn xuyên vỏ máy" title="Nhìn xuyên vỏ máy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="2.6 1.7"/><circle cx="8" cy="8" r="2.4"/></svg></button>
+  <p id="stat"><span id="st">Đang gặt</span><span><b id="kmh"></b> km/h</span><span>hàng cách <b>1,5 m</b></span><span>thùng <i><i id="lv"></i></i><b id="pc"></b></span></p>
+</div>
+<div id="load"><p>Đang dựng ruộng mía…</p></div>
+<script>setTimeout(function () { if (!window.__ready) document.querySelector("#load p").textContent = "Chưa dựng được cảnh 3D. Trang cần mạng để tải three.js và trình duyệt có WebGL 2; thử tải lại trang."; }, 25000);</script>
+<script type="module">
+@@APP@@
+</script>
+</body>
+</html>

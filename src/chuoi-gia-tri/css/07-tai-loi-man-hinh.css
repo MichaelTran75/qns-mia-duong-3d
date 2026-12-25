@@ -1,0 +1,119 @@
+.hint {
+    bottom: calc(var(--rev) + 8px);
+    right: 20px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(226, 214, 192, .82);
+    font-size: 11px;
+    color: #4f4838;
+}
+
+#loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 8;
+    color: #6a6450;
+    font-size: 14px;
+}
+
+#err {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 9;
+    max-width: 78%;
+    text-align: center;
+    color: #7a3b2e;
+    background: rgba(255, 245, 240, .96);
+    border: 1px solid rgba(120, 60, 46, .3);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+}
+
+@media (max-width:1150px) {
+    .panel.bl {
+        max-width: 212px;
+        padding: 9px 10px;
+    }
+
+    .lg {
+        font-size: 10.5px;
+        line-height: 1.55;
+    }
+
+    .title {
+        max-width: 200px;
+        font-size: 10.5px;
+    }
+
+    .title b {
+        font-size: 15px;
+    }
+}
+
+@media (max-width:900px) {
+    .panel.bl {
+        display: none;
+    }
+
+    #wrap { --rev: 98px; }
+    .so-lieu { grid-template-columns: minmax(0, 1fr); padding: 8px 14px 0; }
+    .sl.mia, .sl.lai { display: none; }
+}
+
+@media (max-width:600px) {
+    .title {
+        top: 12px;
+        left: 12px;
+        line-height: 1.45;
+    }
+
+    .toolbar {
+        top: 12px;
+        right: 12px;
+    }
+
+    .title b {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .weather-panel {
+        left: 12px;
+        right: 12px;
+        bottom: calc(var(--rev) + 10px);
+        width: auto;
+        max-width: none;
+        max-height: calc(100dvh - var(--rev) - 180px);
+        padding: 12px;
+    }
+
+    .wp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wp-stat-row {
+        flex-wrap: wrap;
+    }
+
+    .wp-tag {
+        box-sizing: border-box;
+        max-width: 100%;
+        line-height: 1.4;
+    }
+
+    .hint {
+        display: none;
+    }
+
+    #wrap { --rev: 128px; }
+    .sl-h { flex-direction: column; gap: 1px; margin-bottom: 4px; }
+    .sl-h span { font-size: 10px; max-width: 100%; }
+    .sl-row { gap: 1px 12px; font-size: 10.5px; }
+}
